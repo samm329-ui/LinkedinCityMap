@@ -1,0 +1,47 @@
+/* maplibre-world-map.css */
+.maplibre-worldmap-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Map canvas fills container */
+.maplibre-worldmap-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Dotted overlay */
+.maplibre-dotted-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.28;
+}
+
+/* UI overlay */
+.maplibre-ui-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* Cinematic vignette — soft dark edges for premium feel */
+.maplibre-worldmap-container::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center,
+            transparent 55%,
+            rgba(22, 22, 30, 0.25) 75%,
+            rgba(22, 22, 30, 0.6) 100%);
+}

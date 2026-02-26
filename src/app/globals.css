@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* LinkedIn font stack — no external import needed */
 
 :root {
-  --bg-primary: #0a0a0f;
-  --bg-secondary: #111118;
-  --bg-card: rgba(17, 17, 24, 0.7);
-  --bg-card-hover: rgba(25, 25, 35, 0.8);
-  --border-color: rgba(255, 255, 255, 0.06);
-  --border-color-hover: rgba(255, 255, 255, 0.12);
-  --text-primary: #f0f0f5;
-  --text-secondary: #8b8b9e;
-  --text-muted: #555566;
-  --accent: #06b6d4;
-  --accent-dim: rgba(6, 182, 212, 0.15);
+  --bg-primary: #1a1b26;
+  --bg-secondary: #24283b;
+  --bg-card: rgba(36, 40, 59, 0.7);
+  --bg-card-hover: rgba(41, 46, 66, 0.8);
+  --border-color: rgba(122, 162, 247, 0.08);
+  --border-color-hover: rgba(122, 162, 247, 0.15);
+  --text-primary: #c0caf5;
+  --text-secondary: #9aa5ce;
+  --text-muted: #565f89;
+  --accent: #7aa2f7;
+  --accent-dim: rgba(122, 162, 247, 0.15);
   --sidebar-width: 300px;
 }
 
@@ -21,10 +21,11 @@
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   height: 100%;
   overflow: hidden;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: -apple-system, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
 }
@@ -33,15 +34,18 @@ html, body {
 ::-webkit-scrollbar {
   width: 4px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255,255,255,0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* ===== APP LAYOUT ===== */
@@ -59,20 +63,22 @@ html, body {
   left: -200px;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(122, 162, 247, 0.12) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
+
 .bg-gradient-2 {
   position: absolute;
   bottom: -300px;
   right: -200px;
   width: 800px;
   height: 800px;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(187, 154, 247, 0.08) 0%, transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
+
 .bg-gradient-3 {
   position: absolute;
   top: 50%;
@@ -80,7 +86,7 @@ html, body {
   transform: translate(-50%, -50%);
   width: 1200px;
   height: 1200px;
-  background: radial-gradient(circle, rgba(6, 182, 212, 0.03) 0%, transparent 50%);
+  background: radial-gradient(circle, rgba(122, 162, 247, 0.06) 0%, transparent 50%);
   pointer-events: none;
   z-index: 0;
 }
@@ -89,44 +95,10 @@ html, body {
 .map-wrapper {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: 1;
 }
 
-.world-map-container {
-  width: 100%;
-  max-width: 1400px;
-  aspect-ratio: 2/1;
-  position: relative;
-}
 
-.world-map-bg {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  mask-image: linear-gradient(to bottom, transparent, white 5%, white 95%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, white 5%, white 95%, transparent);
-  pointer-events: none;
-  user-select: none;
-}
-
-.world-map-svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.city-marker-group {
-  pointer-events: all;
-}
-.city-marker-group:hover .city-label,
-.city-marker-group:hover .city-count-label {
-  opacity: 1 !important;
-}
 
 /* ===== SIDEBAR ===== */
 .sidebar-toggle {
@@ -148,6 +120,7 @@ html, body {
   cursor: pointer;
   transition: all 0.2s ease;
 }
+
 .sidebar-toggle:hover {
   background: var(--bg-card-hover);
   border-color: var(--border-color-hover);
@@ -160,10 +133,11 @@ html, body {
   width: var(--sidebar-width);
   height: 100vh;
   z-index: 50;
-  background: rgba(10, 10, 15, 0.85);
-  backdrop-filter: blur(30px);
-  -webkit-backdrop-filter: blur(30px);
-  border-right: 1px solid var(--border-color);
+  background: rgba(22, 22, 30, 0.75);
+  backdrop-filter: blur(40px) saturate(1.4);
+  -webkit-backdrop-filter: blur(40px) saturate(1.4);
+  border-right: 1px solid rgba(122, 162, 247, 0.06);
+  box-shadow: 4px 0 30px rgba(0, 0, 0, 0.4), inset 0 0 60px rgba(122, 162, 247, 0.02);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -184,13 +158,14 @@ html, body {
 .logo-icon {
   width: 36px;
   height: 36px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  border-radius: 8px;
+  background: #0A66C2;
   display: flex;
   align-items: center;
   justify-content: center;
   color: white;
   flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(10, 102, 194, 0.4), 0 0 24px rgba(10, 102, 194, 0.15);
 }
 
 .sidebar-title {
@@ -215,20 +190,21 @@ html, body {
 }
 
 .stat-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
+  background: rgba(36, 40, 59, 0.5);
+  border: 1px solid rgba(122, 162, 247, 0.06);
   border-radius: 10px;
   padding: 12px 8px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 2px;
+  box-shadow: 0 0 16px rgba(122, 162, 247, 0.04), inset 0 0 20px rgba(122, 162, 247, 0.02);
 }
 
 .stat-value {
   font-size: 20px;
   font-weight: 700;
-  background: linear-gradient(135deg, var(--accent), #8b5cf6);
+  background: linear-gradient(135deg, #7aa2f7, #bb9af7);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -281,9 +257,11 @@ html, body {
   outline: none;
   transition: all 0.2s ease;
 }
+
 .search-input::placeholder {
   color: var(--text-muted);
 }
+
 .search-input:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-dim);
@@ -301,6 +279,7 @@ html, body {
   border-radius: 4px;
   transition: color 0.2s;
 }
+
 .clear-btn:hover {
   color: var(--text-primary);
 }
@@ -322,10 +301,12 @@ html, body {
   background-repeat: no-repeat;
   background-position: right 10px center;
 }
+
 .filter-select:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent-dim);
 }
+
 .filter-select option {
   background: var(--bg-secondary);
   color: var(--text-primary);
@@ -337,11 +318,13 @@ html, body {
   flex-direction: column;
   gap: 8px;
 }
+
 .active-filters-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
+
 .clear-all-btn {
   font-size: 11px;
   color: var(--accent);
@@ -350,14 +333,17 @@ html, body {
   cursor: pointer;
   font-family: inherit;
 }
+
 .clear-all-btn:hover {
   text-decoration: underline;
 }
+
 .filter-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
 }
+
 .filter-tag {
   display: inline-flex;
   align-items: center;
@@ -369,6 +355,7 @@ html, body {
   font-size: 11px;
   color: var(--accent);
 }
+
 .filter-tag button {
   background: none;
   border: none;
@@ -440,6 +427,7 @@ html, body {
   transition: all 0.2s;
   flex-shrink: 0;
 }
+
 .city-panel-close:hover {
   background: var(--bg-card-hover);
   color: var(--text-primary);
@@ -538,6 +526,7 @@ html, body {
   transition: all 0.2s ease;
   border: 1px solid transparent;
 }
+
 .person-card:hover {
   background: var(--bg-card);
   border-color: var(--border-color);
@@ -547,7 +536,7 @@ html, body {
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(139, 92, 246, 0.2));
+  background: linear-gradient(135deg, rgba(122, 162, 247, 0.2), rgba(187, 154, 247, 0.2));
   border: 1px solid rgba(255, 255, 255, 0.06);
   display: flex;
   align-items: center;
@@ -556,6 +545,14 @@ html, body {
   font-weight: 600;
   color: var(--accent);
   flex-shrink: 0;
+}
+
+.person-avatar-icon {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
 .person-info {
@@ -588,6 +585,7 @@ html, body {
   opacity: 0;
   transition: opacity 0.2s;
 }
+
 .person-card:hover .person-link-icon {
   opacity: 1;
 }
@@ -615,9 +613,7 @@ html, body {
     max-width: 340px;
   }
 
-  .world-map-container {
-    transform: scale(1.2);
-  }
+
 }
 
 @media (max-width: 480px) {

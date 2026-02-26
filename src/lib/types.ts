@@ -5,6 +5,7 @@ export interface Profile {
   title: string;
   city: string;
   category: string;
+  gender?: "male" | "female";
 }
 
 export interface CityCoord {

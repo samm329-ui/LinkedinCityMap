@@ -36,10 +36,12 @@ export function filterProfiles(
     city: string
 ): Profile[] {
     return profiles.filter((p) => {
+        const q = search.toLowerCase();
         const matchSearch =
             !search ||
-            p.name.toLowerCase().includes(search.toLowerCase()) ||
-            p.title.toLowerCase().includes(search.toLowerCase());
+            p.name.toLowerCase().includes(q) ||
+            p.title.toLowerCase().includes(q) ||
+            p.city.toLowerCase().includes(q);
         const matchCategory = !category || category === "All" || p.category === category;
         const matchCity =
             !city || city === "All" || normalizeCity(p.city) === normalizeCity(city);

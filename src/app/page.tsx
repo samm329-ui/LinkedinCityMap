@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo, useCallback } from "react";
-import WorldMap from "@/components/world-map";
+import MapLibreWorldMap from "@/components/MapLibreWorldMap";
 import Sidebar from "@/components/sidebar";
 import CityPanel from "@/components/city-panel";
 import { DUMMY_PROFILES, USER_CITY } from "@/lib/dummy-data";
@@ -75,7 +75,7 @@ export default function Home() {
 
       {/* Map */}
       <div className="map-wrapper">
-        <WorldMap
+        <MapLibreWorldMap
           cityGroups={cityGroups}
           userCity={USER_CITY}
           onCityClick={handleCityClick}
